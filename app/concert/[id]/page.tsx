@@ -17,6 +17,7 @@ type Concert = {
   organizer?: string;
   role?: string;
   detailPageUrl?: string;
+  youtubeUrl?: string;
   mainImage?: any;
   gallery?: any[];
 };
@@ -57,6 +58,7 @@ export default async function ConcertDetailPage({
         organizer,
         role,
         detailPageUrl,
+        youtubeUrl,
         "mainImage": coalesce(mainImage, image),
         gallery[]
       }`,
@@ -143,6 +145,39 @@ export default async function ConcertDetailPage({
             ▶ 公演詳細ページはこちら
           </a>
         </div>
+      )}
+
+      {concert.youtubeUrl && (
+        <>
+          <h2 style={{ marginTop: "30px" }}>動画</h2>
+          
+          <div
+            style={{
+              position: "relative",
+              paddingBottom: "56.25%",
+              height: 0,
+              overflow: "hidden",
+              borderRadius: "12px",
+            }}
+          >
+            <iframe
+              src={concert.youtubeUrl.replace(
+                "watch?v=",
+                "embed/"
+              )}
+              title="Concert Video"
+              allowFullScreen
+              style={{
+                position: "absolute",
+                top: 0,
+                left: 0,
+                width: "100%",
+                height: "100%",
+                border: 0,
+              }}
+            />
+          </div>
+        </>
       )}
 
       {/* チケット料金 */}
